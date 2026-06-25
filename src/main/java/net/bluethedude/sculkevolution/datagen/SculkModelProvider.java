@@ -53,25 +53,24 @@ public class SculkModelProvider  extends FabricModelProvider {
     }
 
     private void registerCalibratedSculkCatalyst(BlockStateModelGenerator modelGenerator) {
-        Identifier identifier = TextureMap.getSubId(SculkBlocks.CALIBRATED_SCULK_CATALYST, "_bottom");
         TextureMap textureMap = new TextureMap()
-                .put(TextureKey.BOTTOM, identifier)
+                .put(TextureKey.BOTTOM, TextureMap.getSubId(SculkBlocks.CALIBRATED_SCULK_CATALYST, "_bottom"))
                 .put(TextureKey.TOP, TextureMap.getSubId(SculkBlocks.CALIBRATED_SCULK_CATALYST, "_top"))
                 .put(TextureKey.SIDE, TextureMap.getSubId(SculkBlocks.CALIBRATED_SCULK_CATALYST, "_side"));
         TextureMap textureMap2 = new TextureMap()
-                .put(TextureKey.BOTTOM, identifier)
+                .put(TextureKey.BOTTOM, TextureMap.getSubId(SculkBlocks.CALIBRATED_SCULK_CATALYST, "_bottom_bloom"))
                 .put(TextureKey.TOP, TextureMap.getSubId(SculkBlocks.CALIBRATED_SCULK_CATALYST, "_top_bloom"))
                 .put(TextureKey.SIDE, TextureMap.getSubId(SculkBlocks.CALIBRATED_SCULK_CATALYST, "_side_bloom"));
-        Identifier identifier2 = Models.CUBE_BOTTOM_TOP.upload(SculkBlocks.CALIBRATED_SCULK_CATALYST, "", textureMap, modelGenerator.modelCollector);
-        Identifier identifier3 = Models.CUBE_BOTTOM_TOP.upload(SculkBlocks.CALIBRATED_SCULK_CATALYST, "_bloom", textureMap2, modelGenerator.modelCollector);
+        Identifier identifier = Models.CUBE_BOTTOM_TOP.upload(SculkBlocks.CALIBRATED_SCULK_CATALYST, "", textureMap, modelGenerator.modelCollector);
+        Identifier identifier2 = Models.CUBE_BOTTOM_TOP.upload(SculkBlocks.CALIBRATED_SCULK_CATALYST, "_bloom", textureMap2, modelGenerator.modelCollector);
         modelGenerator.blockStateCollector
                 .accept(
                         VariantsBlockStateSupplier.create(SculkBlocks.CALIBRATED_SCULK_CATALYST)
                                 .coordinate(
-                                        BlockStateVariantMap.create(Properties.BLOOM).register(bloom -> BlockStateVariant.create().put(VariantSettings.MODEL, bloom ? identifier3 : identifier2))
+                                        BlockStateVariantMap.create(Properties.BLOOM).register(bloom -> BlockStateVariant.create().put(VariantSettings.MODEL, bloom ? identifier2 : identifier))
                                 )
                 );
-        modelGenerator.registerParentedItemModel(SculkBlocks.CALIBRATED_SCULK_CATALYST, identifier2);
+        modelGenerator.registerParentedItemModel(SculkBlocks.CALIBRATED_SCULK_CATALYST, identifier);
     }
 
     @Override
