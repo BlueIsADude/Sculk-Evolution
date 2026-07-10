@@ -4,6 +4,7 @@
   "package": "net.bluethedude.sculkevolution.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "DrawContextMixin",
     "PlayerEntityMixin"
   ],
   "client": [

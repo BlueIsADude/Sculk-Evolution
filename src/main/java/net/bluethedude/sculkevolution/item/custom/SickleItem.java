@@ -27,10 +27,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.stat.Stats;
 import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
-import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
-import net.minecraft.util.UseAction;
+import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
@@ -75,6 +72,18 @@ public class SickleItem extends SwordItem implements PreHitItem {
         }
 
         super.appendTooltip(stack, context, tooltip, type);
+    }
+
+    public boolean isSculkBarVisible(ItemStack stack) {
+        return getSculkCharge(stack) > 0;
+    }
+
+    public int getSculkBarStep(ItemStack stack) {
+        return MathHelper.clamp(Math.round(getSculkCharge(stack) * 13.0F / 9.0F), 0, 13);
+    }
+
+    public int getSculkBarColor() {
+        return 5636095;
     }
 
     public static AttributeModifiersComponent createAttributeModifiers(ToolMaterial material, float baseAttackDamage, float attackSpeed) {
@@ -204,36 +213,36 @@ public class SickleItem extends SwordItem implements PreHitItem {
     public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
         //Echo Chamber Enchant Use
         if (hasEnchantment(stack, SculkEnchantments.ECHO_CHAMBER)) {
-            if (user instanceof PlayerEntity playerEntity && getSculkCharge(stack) >= 3) {
+            if (user instanceof PlayerEntity player && getSculkCharge(stack) >= 3) {
                 if(!world.isClient) {
                     spawnSonicBoom(stack, world, user);
                 }
                 if (hasEnchantment(stack, SculkEnchantments.REPULSE)) {
                     if (getSculkCharge(stack) >= 9) {
-                        playerEntity.getItemCooldownManager().set(this, 128);
-                        stack.damage(10, playerEntity, EquipmentSlot.MAINHAND);
+                        player.getItemCooldownManager().set(this, 128);
+                        stack.damage(10, player, EquipmentSlot.MAINHAND);
                     } else if (getSculkCharge(stack) >= 6) {
-                        playerEntity.getItemCooldownManager().set(this, 96);
-                        stack.damage(5, playerEntity, EquipmentSlot.MAINHAND);
+                        player.getItemCooldownManager().set(this, 96);
+                        stack.damage(5, player, EquipmentSlot.MAINHAND);
                     } else {
-                        playerEntity.getItemCooldownManager().set(this, 64);
-                        stack.damage(1, playerEntity, EquipmentSlot.MAINHAND);
+                        player.getItemCooldownManager().set(this, 64);
+                        stack.damage(1, player, EquipmentSlot.MAINHAND);
                     }
                     setSculkCharge(stack, getSculkCharge(stack) - 3);
                 } else {
                     if (getSculkCharge(stack) >= 9) {
-                        playerEntity.getItemCooldownManager().set(this, 64);
-                        stack.damage(10, playerEntity, EquipmentSlot.MAINHAND);
+                        player.getItemCooldownManager().set(this, 64);
+                        stack.damage(10, player, EquipmentSlot.MAINHAND);
                     } else if (getSculkCharge(stack) >= 6) {
-                        playerEntity.getItemCooldownManager().set(this, 48);
-                        stack.damage(5, playerEntity, EquipmentSlot.MAINHAND);
+                        player.getItemCooldownManager().set(this, 48);
+                        stack.damage(5, player, EquipmentSlot.MAINHAND);
                     } else {
-                        playerEntity.getItemCooldownManager().set(this, 32);
-                        stack.damage(1, playerEntity, EquipmentSlot.MAINHAND);
+                        player.getItemCooldownManager().set(this, 32);
+                        stack.damage(1, player, EquipmentSlot.MAINHAND);
                     }
                     setSculkCharge(stack, 0);
                 }
-                playerEntity.incrementStat(Stats.USED.getOrCreateStat(this));
+                player.incrementStat(Stats.USED.getOrCreateStat(this));
             }
             return stack;
         } else {
@@ -262,7 +271,7 @@ public class SickleItem extends SwordItem implements PreHitItem {
                             2, 0.3, 0.3, 0.3, 0
                     );
                     sculkLungeTicks++;
-                    if (sculkLungeTicks % 15 == 0 || livingEntity.hurtTime != 0) {
+                    if (sculkLungeTicks % 15 == 0 || livingEntity.hurtTime != 0 || livingEntity.getVelocity() == Vec3d.ZERO) {
                         sculkLunging = false;
                     }
                 }
@@ -272,8 +281,7 @@ public class SickleItem extends SwordItem implements PreHitItem {
                 if (livingEntity.hurtTime >= 9 && getSculkCharge(stack) != 0) {
                     DamageSource damageSource = livingEntity.getRecentDamageSource();
                     if (damageSource != null && !damageSource.isIn(SculkDamageTypeTags.WONT_RESET_SICKLE)) {
-                        if (livingEntity instanceof PlayerEntity playerEntity && !playerEntity.getItemCooldownManager().isCoolingDown(this)
-                                || !(livingEntity instanceof PlayerEntity)) {
+                        if (shouldResetDamage(livingEntity)) {
                             world.playSound(
                                     null,
                                     livingEntity.getX(),
@@ -309,34 +317,32 @@ public class SickleItem extends SwordItem implements PreHitItem {
     @Override
     public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         World world = attacker.getWorld();
-        if (attacker instanceof PlayerEntity user && !user.getItemCooldownManager().isCoolingDown(this)) {
-            if (this.attackCooldownProgress >= 0.9F && getSculkCharge(stack) < 9) {
-                if (!world.isClient) {
-                    setSculkCharge(stack, getSculkCharge(stack) + 1);
-                }
-                if (getSculkCharge(stack) == 3 || getSculkCharge(stack) == 6 || getSculkCharge(stack) == 9) {
-                    world.playSound(
-                            null,
-                            attacker.getX(),
-                            attacker.getY(),
-                            attacker.getZ(),
-                            SculkSoundEvents.ITEM_SICKLE_GROW_LARGE,
-                            SoundCategory.PLAYERS,
-                            1.0F,
-                            1.25F / (world.getRandom().nextFloat() * 0.4F + 0.8F)
-                    );
-                } else {
-                    world.playSound(
-                            null,
-                            attacker.getX(),
-                            attacker.getY(),
-                            attacker.getZ(),
-                            SculkSoundEvents.ITEM_SICKLE_GROW_SMALL,
-                            SoundCategory.PLAYERS,
-                            5.0F,
-                            1.25F / (world.getRandom().nextFloat() * 0.4F + 0.8F)
-                    );
-                }
+        if (shouldDealBonusDamage(attacker) && getSculkCharge(stack) < 9) {
+            if (!world.isClient) {
+                setSculkCharge(stack, getSculkCharge(stack) + 1);
+            }
+            if (getSculkCharge(stack) == 3 || getSculkCharge(stack) == 6 || getSculkCharge(stack) == 9) {
+                world.playSound(
+                        null,
+                        attacker.getX(),
+                        attacker.getY(),
+                        attacker.getZ(),
+                        SculkSoundEvents.ITEM_SICKLE_GROW_LARGE,
+                        SoundCategory.PLAYERS,
+                        1.0F,
+                        1.25F / (world.getRandom().nextFloat() * 0.4F + 0.8F)
+                );
+            } else {
+                world.playSound(
+                        null,
+                        attacker.getX(),
+                        attacker.getY(),
+                        attacker.getZ(),
+                        SculkSoundEvents.ITEM_SICKLE_GROW_SMALL,
+                        SoundCategory.PLAYERS,
+                        5.0F,
+                        1.25F / (world.getRandom().nextFloat() * 0.4F + 0.8F)
+                );
             }
         }
         stack.damage(1, attacker, EquipmentSlot.MAINHAND);
@@ -345,10 +351,10 @@ public class SickleItem extends SwordItem implements PreHitItem {
 
     @Override
     public float getBonusAttackDamage(Entity target, float baseAttackDamage, DamageSource damageSource) {
-        if (damageSource.getSource() instanceof PlayerEntity player) {
-            ItemStack stack = player.getMainHandStack();
+        if (damageSource.getSource() instanceof LivingEntity user) {
+            ItemStack stack = user.getMainHandStack();
             if (stack.isOf(this)) {
-                if (!player.getItemCooldownManager().isCoolingDown(this)){
+                if (shouldDealBonusDamage(user)) {
                     return (float) getSculkCharge(stack);
                 } else {
                     return (float) getSculkCharge(stack) / 4;
@@ -358,6 +364,22 @@ public class SickleItem extends SwordItem implements PreHitItem {
             }
         } else {
             return 0.0F;
+        }
+    }
+
+    public boolean shouldResetDamage(LivingEntity attacker) {
+        if (attacker instanceof PlayerEntity player) {
+            return !player.getItemCooldownManager().isCoolingDown(this);
+        } else {
+            return true;
+        }
+    }
+
+    public boolean shouldDealBonusDamage(LivingEntity attacker) {
+        if (attacker instanceof PlayerEntity player) {
+            return !player.getItemCooldownManager().isCoolingDown(this) && this.attackCooldownProgress >= 0.9F;
+        } else {
+            return true;
         }
     }
 
