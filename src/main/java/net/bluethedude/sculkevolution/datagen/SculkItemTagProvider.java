@@ -1,6 +1,6 @@
 package net.bluethedude.sculkevolution.datagen;
 
-import net.bluethedude.sculkevolution.item.SculkItemTags;
+import net.bluethedude.sculkevolution.tag.SculkItemTags;
 import net.bluethedude.sculkevolution.item.SculkItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;

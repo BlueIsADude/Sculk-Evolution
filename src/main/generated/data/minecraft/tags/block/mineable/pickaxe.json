@@ -3,6 +3,7 @@
     "sculkevolution:echo_cluster",
     "sculkevolution:small_echo_bud",
     "sculkevolution:medium_echo_bud",
-    "sculkevolution:large_echo_bud"
+    "sculkevolution:large_echo_bud",
+    "sculkevolution:sculk_resonator"
   ]
 }

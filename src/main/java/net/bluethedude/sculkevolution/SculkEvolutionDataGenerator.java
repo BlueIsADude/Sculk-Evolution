@@ -17,6 +17,7 @@ public class SculkEvolutionDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(SculkBlockTagProvider::new);
         pack.addProvider(SculkDamageTypeTagProvider::new);
         pack.addProvider(SculkEntityTypeTagProvider::new);
+        pack.addProvider(SculkGameEventTagProvider::new);
         pack.addProvider(SculkItemTagProvider::new);
         pack.addProvider(SculkEnchantmentTagProvider::new);
         pack.addProvider(SculkLootTableProvider::new);

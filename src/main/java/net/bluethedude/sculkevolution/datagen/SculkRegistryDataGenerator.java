@@ -16,6 +16,7 @@ public class SculkRegistryDataGenerator extends FabricDynamicRegistryProvider {
     protected void configure(RegistryWrapper.WrapperLookup registries, Entries entries) {
 
         entries.addAll(registries.getWrapperOrThrow(RegistryKeys.DAMAGE_TYPE));
+        entries.addAll(registries.getWrapperOrThrow(RegistryKeys.GAME_EVENT));
         entries.addAll(registries.getWrapperOrThrow(RegistryKeys.TRIM_MATERIAL));
         entries.addAll(registries.getWrapperOrThrow(RegistryKeys.ENCHANTMENT));
     }

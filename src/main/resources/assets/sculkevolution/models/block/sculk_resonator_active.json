@@ -1,0 +1,7 @@
+{
+    "parent": "sculkevolution:block/sculk_resonator",
+    "textures": {
+        "amethyst": "sculkevolution:block/sculk_resonator_shard_active",
+        "top": "sculkevolution:block/sculk_resonator_top_active"
+    }
+}

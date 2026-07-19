@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "sculk_sensor_phase=active": {
+      "model": "sculkevolution:block/sculk_resonator_active"
+    },
+    "sculk_sensor_phase=cooldown": {
+      "model": "sculkevolution:block/sculk_resonator_active"
+    },
+    "sculk_sensor_phase=inactive": {
+      "model": "sculkevolution:block/sculk_resonator_inactive"
+    }
+  }
+}

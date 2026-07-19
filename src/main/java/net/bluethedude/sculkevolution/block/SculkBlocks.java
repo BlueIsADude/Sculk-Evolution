@@ -1,12 +1,11 @@
 package net.bluethedude.sculkevolution.block;
 
 import net.bluethedude.sculkevolution.SculkEvolution;
-import net.bluethedude.sculkevolution.block.custom.BladedHookBlock;
-import net.bluethedude.sculkevolution.block.custom.CalibratedSculkCatalystBlock;
-import net.bluethedude.sculkevolution.block.custom.UmbraVaultBlock;
+import net.bluethedude.sculkevolution.block.custom.*;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.*;
 import net.minecraft.block.enums.NoteBlockInstrument;
+import net.minecraft.block.enums.SculkSensorPhase;
 import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
@@ -46,7 +45,7 @@ public class SculkBlocks {
     );
 
     public static final Block ECHO_CLUSTER = registerBlock("echo_cluster",
-            new AmethystClusterBlock(
+            new EchoClusterBlock(
                     7.0F,
                     3.0F,
                     AbstractBlock.Settings.create()
@@ -61,7 +60,7 @@ public class SculkBlocks {
             )
     );
     public static final Block SMALL_ECHO_BUD = registerBlock("small_echo_bud",
-            new AmethystClusterBlock(
+            new EchoClusterBlock(
                     3.0F,
                     4.0F,
                     AbstractBlock.Settings.create()
@@ -76,7 +75,7 @@ public class SculkBlocks {
             )
     );
     public static final Block MEDIUM_ECHO_BUD = registerBlock("medium_echo_bud",
-            new AmethystClusterBlock(
+            new EchoClusterBlock(
                     4.0F,
                     3.0F,
                     AbstractBlock.Settings.create()
@@ -91,7 +90,7 @@ public class SculkBlocks {
             )
     );
     public static final Block LARGE_ECHO_BUD = registerBlock("large_echo_bud",
-            new AmethystClusterBlock(
+            new EchoClusterBlock(
                     5.0F,
                     3.0F,
                     AbstractBlock.Settings.create()
@@ -103,6 +102,18 @@ public class SculkBlocks {
                             .luminance(state -> 4)
                             .sounds(BlockSoundGroup.LARGE_AMETHYST_BUD)
                             .pistonBehavior(PistonBehavior.DESTROY)
+            )
+    );
+
+    public static final Block SCULK_RESONATOR = registerBlock("sculk_resonator",
+            new SculkResonatorBlock(
+                    AbstractBlock.Settings.create()
+                            .mapColor(MapColor.PURPLE)
+                            .strength(1.5F)
+                            .requiresTool()
+                            .sounds(BlockSoundGroup.AMETHYST_BLOCK)
+                            .luminance(state -> 1)
+                            .emissiveLighting((state, world, pos) -> SculkResonatorBlock.getPhase(state) == SculkSensorPhase.ACTIVE)
             )
     );
 
@@ -122,6 +133,10 @@ public class SculkBlocks {
 
     public static void registerSculkBlocks() {
         SculkEvolution.LOGGER.info("Registering Mod Blocks for " + SculkEvolution.MOD_ID);
+
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.REDSTONE).register(entries -> {
+            entries.addAfter(Blocks.CALIBRATED_SCULK_SENSOR, SCULK_RESONATOR);
+        });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> {
             entries.addAfter(Blocks.VAULT, UMBRA_VAULT);

@@ -6,6 +6,7 @@ import net.bluethedude.sculkevolution.item.SculkItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.block.Block;
+import net.minecraft.block.enums.SculkSensorPhase;
 import net.minecraft.data.client.*;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.Identifier;
@@ -18,14 +19,15 @@ public class SculkModelProvider  extends FabricModelProvider {
     }
 
     @Override
-    public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
-        this.registerUmbraVault(blockStateModelGenerator);
-        this.registerCalibratedSculkCatalyst(blockStateModelGenerator);
+    public void generateBlockStateModels(BlockStateModelGenerator modelGenerator) {
+        this.registerUmbraVault(modelGenerator);
+        this.registerCalibratedSculkCatalyst(modelGenerator);
+        this.registerSculkResonator(modelGenerator);
 
-        blockStateModelGenerator.registerAmethyst(SculkBlocks.SMALL_ECHO_BUD);
-        blockStateModelGenerator.registerAmethyst(SculkBlocks.MEDIUM_ECHO_BUD);
-        blockStateModelGenerator.registerAmethyst(SculkBlocks.LARGE_ECHO_BUD);
-        blockStateModelGenerator.registerAmethyst(SculkBlocks.ECHO_CLUSTER);
+        this.registerEcho(modelGenerator, SculkBlocks.SMALL_ECHO_BUD);
+        this.registerEcho(modelGenerator, SculkBlocks.MEDIUM_ECHO_BUD);
+        this.registerEcho(modelGenerator, SculkBlocks.LARGE_ECHO_BUD);
+        this.registerEcho(modelGenerator, SculkBlocks.ECHO_CLUSTER);
     }
 
     private void registerUmbraVault(BlockStateModelGenerator modelGenerator) {
@@ -73,13 +75,49 @@ public class SculkModelProvider  extends FabricModelProvider {
         modelGenerator.registerParentedItemModel(SculkBlocks.CALIBRATED_SCULK_CATALYST, identifier);
     }
 
-    @Override
-    public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-        itemModelGenerator.register(SculkItems.ECHO_ARROW, Models.GENERATED);
-        itemModelGenerator.register(SculkItems.WARDEN_KEY, Models.GENERATED);
-        itemModelGenerator.register(SculkItems.BLADED_HOOK, Models.GENERATED);
+    public final void registerEcho(BlockStateModelGenerator modelGenerator, Block block) {
+        TextureMap textureMap = new TextureMap().put(TextureKey.CROSS, TextureMap.getSubId(block, "_bloom"));
+        modelGenerator.excludeFromSimpleItemModelGeneration(block);
+        modelGenerator.blockStateCollector
+                .accept(
+                        VariantsBlockStateSupplier.create(block)
+                                .coordinate(modelGenerator.createUpDefaultFacingVariantMap())
+                                .coordinate(BlockStateVariantMap.create(Properties.BLOOM)
+                                        .register(false, BlockStateVariant.create()
+                                                .put(VariantSettings.MODEL, Models.CROSS.upload(block, TextureMap.cross(block), modelGenerator.modelCollector))
+                                        )
+                                        .register(true, BlockStateVariant.create()
+                                                .put(VariantSettings.MODEL, Models.CROSS.upload(
+                                                        ModelIds.getBlockSubModelId(block, "_bloom"), textureMap, modelGenerator.modelCollector))
+                                        )
+                                )
+                );
+    }
 
-        itemModelGenerator.register(SculkItems.ECHOMITE_SPAWN_EGG,
+    private void registerSculkResonator(BlockStateModelGenerator modelGenerator) {
+        Identifier identifier = ModelIds.getBlockSubModelId(SculkBlocks.SCULK_RESONATOR, "_inactive");
+        Identifier identifier2 = ModelIds.getBlockSubModelId(SculkBlocks.SCULK_RESONATOR, "_active");
+        modelGenerator.registerParentedItemModel(SculkBlocks.SCULK_RESONATOR, identifier);
+        modelGenerator.blockStateCollector
+                .accept(
+                        VariantsBlockStateSupplier.create(SculkBlocks.SCULK_RESONATOR)
+                                .coordinate(
+                                        BlockStateVariantMap.create(Properties.SCULK_SENSOR_PHASE)
+                                                .register(
+                                                        phase -> BlockStateVariant.create()
+                                                                .put(VariantSettings.MODEL, phase != SculkSensorPhase.ACTIVE && phase != SculkSensorPhase.COOLDOWN ? identifier : identifier2)
+                                                )
+                                )
+                );
+    }
+
+    @Override
+    public void generateItemModels(ItemModelGenerator modelGenerator) {
+        modelGenerator.register(SculkItems.ECHO_ARROW, Models.GENERATED);
+        modelGenerator.register(SculkItems.WARDEN_KEY, Models.GENERATED);
+        modelGenerator.register(SculkItems.BLADED_HOOK, Models.GENERATED);
+
+        modelGenerator.register(SculkItems.ECHOMITE_SPAWN_EGG,
                 new Model(Optional.of(Identifier.of("item/template_spawn_egg")), Optional.empty())
         );
     }

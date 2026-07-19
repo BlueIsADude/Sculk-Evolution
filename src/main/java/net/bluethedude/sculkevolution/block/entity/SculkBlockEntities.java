@@ -3,6 +3,7 @@ package net.bluethedude.sculkevolution.block.entity;
 import net.bluethedude.sculkevolution.SculkEvolution;
 import net.bluethedude.sculkevolution.block.SculkBlocks;
 import net.bluethedude.sculkevolution.block.entity.custom.CalibratedSculkCatalystBlockEntity;
+import net.bluethedude.sculkevolution.block.entity.custom.SculkResonatorBlockEntity;
 import net.bluethedude.sculkevolution.block.entity.custom.UmbraVaultBlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.registry.Registries;
@@ -20,6 +21,10 @@ public class SculkBlockEntities {
                     BlockEntityType.Builder.create(CalibratedSculkCatalystBlockEntity::new, SculkBlocks.CALIBRATED_SCULK_CATALYST).build(null)
             );
 
+    public static final BlockEntityType<SculkResonatorBlockEntity> SCULK_RESONATOR =
+            Registry.register(Registries.BLOCK_ENTITY_TYPE, Identifier.of(SculkEvolution.MOD_ID, "sculk_resonator"),
+                    BlockEntityType.Builder.create(SculkResonatorBlockEntity::new, SculkBlocks.SCULK_RESONATOR).build(null)
+            );
 
     public static void registerBlockEntities() {
         SculkEvolution.LOGGER.info("Registering Block Entities for " + SculkEvolution.MOD_ID);

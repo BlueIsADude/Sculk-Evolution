@@ -40,6 +40,16 @@ public class SculkRecipeProvider extends FabricRecipeProvider {
                 .criterion("has_echo_shard", conditionsFromItem(Items.ECHO_SHARD))
                 .offerTo(exporter);
 
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, SculkBlocks.SCULK_RESONATOR)
+                .input('#', Blocks.SCULK_SENSOR)
+                .input('X', Items.AMETHYST_SHARD)
+                .input('O', Items.ECHO_SHARD)
+                .pattern(" O ")
+                .pattern("X#X")
+                .pattern("XXX")
+                .criterion("has_echo_shard", conditionsFromItem(Items.ECHO_SHARD))
+                .offerTo(exporter);
+
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, SculkItems.ECHO_ARROW, 2)
                 .input('X', Items.ARROW)
                 .input('O', Items.ECHO_SHARD)

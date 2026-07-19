@@ -2,7 +2,7 @@ package net.bluethedude.sculkevolution.enchantment;
 
 import net.bluethedude.sculkevolution.SculkEvolution;
 import net.bluethedude.sculkevolution.enchantment.custom.BlankEnchantmentEffect;
-import net.bluethedude.sculkevolution.item.SculkItemTags;
+import net.bluethedude.sculkevolution.tag.SculkItemTags;
 import net.minecraft.component.EnchantmentEffectComponentTypes;
 import net.minecraft.component.type.AttributeModifierSlot;
 import net.minecraft.enchantment.Enchantment;

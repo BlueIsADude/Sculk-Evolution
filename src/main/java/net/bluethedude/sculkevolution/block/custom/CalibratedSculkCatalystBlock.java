@@ -48,13 +48,13 @@ public class CalibratedSculkCatalystBlock extends BlockWithEntity {
             Block block = null;
             if (canGrowIn(blockState)) {
                 block = SculkBlocks.SMALL_ECHO_BUD;
-            } else if (blockState.isOf(SculkBlocks.SMALL_ECHO_BUD) && blockState.get(AmethystClusterBlock.FACING) == Direction.UP) {
+            } else if (blockState.isOf(SculkBlocks.SMALL_ECHO_BUD) && blockState.get(EchoClusterBlock.FACING) == Direction.UP) {
                 block = SculkBlocks.MEDIUM_ECHO_BUD;
-            } else if (blockState.isOf(SculkBlocks.MEDIUM_ECHO_BUD) && blockState.get(AmethystClusterBlock.FACING) == Direction.UP) {
+            } else if (blockState.isOf(SculkBlocks.MEDIUM_ECHO_BUD) && blockState.get(EchoClusterBlock.FACING) == Direction.UP) {
                 block = SculkBlocks.LARGE_ECHO_BUD;
-            } else if (blockState.isOf(SculkBlocks.LARGE_ECHO_BUD) && blockState.get(AmethystClusterBlock.FACING) == Direction.UP) {
+            } else if (blockState.isOf(SculkBlocks.LARGE_ECHO_BUD) && blockState.get(EchoClusterBlock.FACING) == Direction.UP) {
                 block = SculkBlocks.ECHO_CLUSTER;
-            } else if (blockState.isOf(SculkBlocks.ECHO_CLUSTER) && blockState.get(AmethystClusterBlock.FACING) == Direction.UP) {
+            } else if (blockState.isOf(SculkBlocks.ECHO_CLUSTER) && blockState.get(EchoClusterBlock.FACING) == Direction.UP) {
                 EchomiteEntity echomiteEntity = SculkEntityTypes.ECHOMITE.create(world);
                 if (echomiteEntity != null) {
                     echomiteEntity.refreshPositionAndAngles(blockPos.getX() + 0.5F, blockPos.getY() + 0.5F, blockPos.getZ() + 0.5F, 0.0F, 0.0F);
@@ -64,8 +64,9 @@ public class CalibratedSculkCatalystBlock extends BlockWithEntity {
 
             if (block != null) {
                 BlockState blockState2 = block.getDefaultState()
-                        .with(AmethystClusterBlock.FACING, Direction.UP)
-                        .with(AmethystClusterBlock.WATERLOGGED, blockState.getFluidState().getFluid() == Fluids.WATER);
+                        .with(EchoClusterBlock.FACING, Direction.UP)
+                        .with(EchoClusterBlock.BLOOM, true)
+                        .with(EchoClusterBlock.WATERLOGGED, blockState.getFluidState().getFluid() == Fluids.WATER);
                 world.setBlockState(blockPos, blockState2);
             }
 

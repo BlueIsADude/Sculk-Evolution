@@ -18,6 +18,7 @@
   "block.sculkevolution.medium_echo_bud": "Medium Echo Bud",
   "block.sculkevolution.large_echo_bud": "Large Echo Bud",
   "block.sculkevolution.echo_cluster": "Echo Cluster",
+  "block.sculkevolution.sculk_resonator": "Sculk Resonator",
 
   "entity.sculkevolution.echomite": "Echomite",
   "entity.sculkevolution.echo_arrow": "Echo Arrow",
@@ -48,5 +49,8 @@
   "subtitles.sculkevolution.item.sickle.sonic_boom": "Sickle booms",
   "subtitles.sculkevolution.item.sickle.heal_user": "Sickle heals player",
 
-  "tooltip.sculkevolution.sickle.sculk_damage": "+%s Sculk Damage"
+  "tooltip.sculkevolution.sickle.sculk_damage": "+%s Sculk Damage",
+
+  "resourcepack.sculkevolution.consistant_echo_clusters.name": "Consistant Echo Clusters",
+  "resourcepack.sculkevolution.alternate_bladed_hook.name": "Alternate Bladed Hook"
 }

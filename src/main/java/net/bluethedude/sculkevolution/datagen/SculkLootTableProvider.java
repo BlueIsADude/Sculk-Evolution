@@ -22,6 +22,7 @@ public class SculkLootTableProvider extends FabricBlockLootTableProvider {
     @Override
     public void generate() {
         addDrop(SculkBlocks.CALIBRATED_SCULK_CATALYST, dropsWithSilkTouch(SculkBlocks.CALIBRATED_SCULK_CATALYST));
+        addDrop(SculkBlocks.SCULK_RESONATOR, dropsWithSilkTouch(SculkBlocks.SCULK_RESONATOR));
 
         addDrop(SculkBlocks.SMALL_ECHO_BUD, dropsWithSilkTouch(SculkBlocks.SMALL_ECHO_BUD));
         addDrop(SculkBlocks.MEDIUM_ECHO_BUD, dropsWithSilkTouch(SculkBlocks.MEDIUM_ECHO_BUD));

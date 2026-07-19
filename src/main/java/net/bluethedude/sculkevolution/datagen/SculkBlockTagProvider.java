@@ -23,7 +23,8 @@ public class SculkBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(SculkBlocks.ECHO_CLUSTER)
                 .add(SculkBlocks.SMALL_ECHO_BUD)
                 .add(SculkBlocks.MEDIUM_ECHO_BUD)
-                .add(SculkBlocks.LARGE_ECHO_BUD);
+                .add(SculkBlocks.LARGE_ECHO_BUD)
+                .add(SculkBlocks.SCULK_RESONATOR);
 
         getOrCreateTagBuilder(BlockTags.INSIDE_STEP_SOUND_BLOCKS)
                 .add(SculkBlocks.SMALL_ECHO_BUD);

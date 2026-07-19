@@ -1,28 +1,54 @@
 {
   "variants": {
-    "facing=down": {
+    "bloom=false,facing=down": {
       "model": "sculkevolution:block/small_echo_bud",
       "x": 180
     },
-    "facing=east": {
+    "bloom=false,facing=east": {
       "model": "sculkevolution:block/small_echo_bud",
       "x": 90,
       "y": 90
     },
-    "facing=north": {
+    "bloom=false,facing=north": {
       "model": "sculkevolution:block/small_echo_bud",
       "x": 90
     },
-    "facing=south": {
+    "bloom=false,facing=south": {
       "model": "sculkevolution:block/small_echo_bud",
       "x": 90,
       "y": 180
     },
-    "facing=up": {
+    "bloom=false,facing=up": {
       "model": "sculkevolution:block/small_echo_bud"
     },
-    "facing=west": {
+    "bloom=false,facing=west": {
       "model": "sculkevolution:block/small_echo_bud",
+      "x": 90,
+      "y": 270
+    },
+    "bloom=true,facing=down": {
+      "model": "sculkevolution:block/small_echo_bud_bloom",
+      "x": 180
+    },
+    "bloom=true,facing=east": {
+      "model": "sculkevolution:block/small_echo_bud_bloom",
+      "x": 90,
+      "y": 90
+    },
+    "bloom=true,facing=north": {
+      "model": "sculkevolution:block/small_echo_bud_bloom",
+      "x": 90
+    },
+    "bloom=true,facing=south": {
+      "model": "sculkevolution:block/small_echo_bud_bloom",
+      "x": 90,
+      "y": 180
+    },
+    "bloom=true,facing=up": {
+      "model": "sculkevolution:block/small_echo_bud_bloom"
+    },
+    "bloom=true,facing=west": {
+      "model": "sculkevolution:block/small_echo_bud_bloom",
       "x": 90,
       "y": 270
     }

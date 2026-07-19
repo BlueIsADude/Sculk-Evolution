@@ -1,4 +1,4 @@
-package net.bluethedude.sculkevolution.block;
+package net.bluethedude.sculkevolution.tag;
 
 import net.bluethedude.sculkevolution.SculkEvolution;
 import net.minecraft.block.Block;

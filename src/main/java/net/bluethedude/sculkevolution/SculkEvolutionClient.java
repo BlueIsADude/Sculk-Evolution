@@ -15,8 +15,13 @@ import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
+import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 
 public class SculkEvolutionClient implements ClientModInitializer {
 
@@ -26,6 +31,7 @@ public class SculkEvolutionClient implements ClientModInitializer {
 
         BlockRenderLayerMap.INSTANCE.putBlock(SculkBlocks.BLADED_HOOK, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(SculkBlocks.UMBRA_VAULT, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(SculkBlocks.SCULK_RESONATOR, RenderLayer.getCutout());
 
         BlockRenderLayerMap.INSTANCE.putBlock(SculkBlocks.ECHO_CLUSTER, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(SculkBlocks.SMALL_ECHO_BUD, RenderLayer.getCutout());
@@ -39,5 +45,14 @@ public class SculkEvolutionClient implements ClientModInitializer {
         EntityRendererRegistry.register(SculkEntityTypes.ECHOMITE, EchomiteEntityRenderer::new);
 
         ParticleFactoryRegistry.getInstance().register(SculkParticleTypes.UMBRA_VAULT_CONNECTION, ModConnectionParticle.UmbraVaultConnectionFactory::new);
+
+        FabricLoader.getInstance().getModContainer(SculkEvolution.MOD_ID).ifPresent(container -> {
+            ResourceManagerHelper.registerBuiltinResourcePack(Identifier.of(SculkEvolution.MOD_ID, "consistant_echo_clusters"),
+                    container, Text.translatable("resourcepack.sculkevolution.consistant_echo_clusters.name"), ResourcePackActivationType.NORMAL
+            );
+            ResourceManagerHelper.registerBuiltinResourcePack(Identifier.of(SculkEvolution.MOD_ID, "alternate_bladed_hook"),
+                    container, Text.translatable("resourcepack.sculkevolution.alternate_bladed_hook.name"), ResourcePackActivationType.NORMAL
+            );
+        });
     }
 }
