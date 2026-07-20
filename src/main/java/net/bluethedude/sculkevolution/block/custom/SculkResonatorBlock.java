@@ -50,6 +50,9 @@ public class SculkResonatorBlock extends SculkSensorBlock {
         return new SculkResonatorBlockEntity(pos, state);
     }
 
+    @Override
+    public void onSteppedOn(World world, BlockPos pos, BlockState state, Entity entity) {}
+
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
