@@ -29,21 +29,21 @@
     {
       "predicate": {
         "sculkevolution:reaping": 0,
-        "sculkevolution:charged": 0.3
+        "sculkevolution:charged": 0.1
       },
       "model": "sculkevolution:item/sickle_charge_1"
     },
     {
       "predicate": {
         "sculkevolution:reaping": 0,
-        "sculkevolution:charged": 0.6
+        "sculkevolution:charged": 0.2
       },
       "model": "sculkevolution:item/sickle_charge_2"
     },
     {
       "predicate": {
         "sculkevolution:reaping": 0,
-        "sculkevolution:charged": 0.9
+        "sculkevolution:charged": 0.3
       },
       "model": "sculkevolution:item/sickle_charge_3"
     },
@@ -56,21 +56,21 @@
     {
       "predicate": {
         "sculkevolution:reaping": 1,
-        "sculkevolution:charged": 0.3
+        "sculkevolution:charged": 0.1
       },
       "model": "sculkevolution:item/sickle_reaping_charge_1"
     },
     {
       "predicate": {
         "sculkevolution:reaping": 1,
-        "sculkevolution:charged": 0.6
+        "sculkevolution:charged": 0.2
       },
       "model": "sculkevolution:item/sickle_reaping_charge_2"
     },
     {
       "predicate": {
         "sculkevolution:reaping": 1,
-        "sculkevolution:charged": 0.9
+        "sculkevolution:charged": 0.3
       },
       "model": "sculkevolution:item/sickle_reaping_charge_3"
     }

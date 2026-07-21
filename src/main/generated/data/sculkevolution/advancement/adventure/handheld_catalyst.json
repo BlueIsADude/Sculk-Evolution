@@ -3,29 +3,20 @@
   "criteria": {
     "handheld_catalyst": {
       "conditions": {
-        "damage": {
-          "type": {
-            "direct_entity": {
-              "type": "minecraft:player",
-              "equipment": {
-                "mainhand": {
-                  "components": {
-                    "sculkevolution:sculk_charge": 9
-                  },
-                  "items": "sculkevolution:sickle"
-                }
-              }
-            },
-            "tags": [
-              {
-                "expected": true,
-                "id": "minecraft:is_player_attack"
-              }
-            ]
+        "item": {
+          "items": "sculkevolution:sickle"
+        },
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "minecraft:player"
+            }
           }
-        }
+        ]
       },
-      "trigger": "minecraft:player_hurt_entity"
+      "trigger": "minecraft:using_item"
     }
   },
   "display": {
