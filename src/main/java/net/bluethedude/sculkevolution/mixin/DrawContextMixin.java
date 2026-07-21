@@ -31,7 +31,7 @@ public abstract class DrawContextMixin {
     @Shadow public abstract int drawText(TextRenderer textRenderer, Text text, int x, int y, int color, boolean shadow);
 
     @Inject(method = "drawItemInSlot(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V", at = @At("HEAD"), cancellable = true)
-    private void drawCustomItemInSlot(TextRenderer textRenderer, ItemStack stack, int x, int y, @Nullable String countOverride, CallbackInfo ci) {
+    private void sculk_evolution$drawChargeItemInSlot(TextRenderer textRenderer, ItemStack stack, int x, int y, @Nullable String countOverride, CallbackInfo ci) {
         if (!stack.isEmpty() && stack.getItem() instanceof SickleItem item) {
             MatrixStack matrices = ((DrawContext)(Object)this).getMatrices();
 
@@ -52,18 +52,18 @@ public abstract class DrawContextMixin {
                 this.fill(RenderLayer.getGuiOverlay(), barX, barY, barX + durabilityStep, barY + 1, durabilityColor | Colors.BLACK);
             }
 
-            if (item.isSculkBarVisible(stack)) {
-                int sculkStep = item.getSculkBarStep(stack);
-                int sculkColor = item.getSculkBarColor();
+            if (item.isChargeBarVisible(stack)) {
+                int chargeStep = item.getChargeBarStep(stack);
+                int chargeColor = item.getChargeBarColor();
                 int barX = x + 2;
                 int barY = y + 13;
 
                 if (item.isItemBarVisible(stack)) {
                     this.fill(RenderLayer.getGuiOverlay(), barX, barY - 2, barX + 13, barY, Colors.BLACK);
-                    this.fill(RenderLayer.getGuiOverlay(), barX, barY - 2, barX + sculkStep, barY - 1, sculkColor | Colors.BLACK);
+                    this.fill(RenderLayer.getGuiOverlay(), barX, barY - 2, barX + chargeStep, barY - 1, chargeColor | Colors.BLACK);
                 } else {
                     this.fill(RenderLayer.getGuiOverlay(), barX, barY, barX + 13, barY + 2, Colors.BLACK);
-                    this.fill(RenderLayer.getGuiOverlay(), barX, barY, barX + sculkStep, barY + 1, sculkColor | Colors.BLACK);
+                    this.fill(RenderLayer.getGuiOverlay(), barX, barY, barX + chargeStep, barY + 1, chargeColor | Colors.BLACK);
                 }
 
             }

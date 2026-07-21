@@ -1,5 +1,6 @@
 package net.bluethedude.sculkevolution.block.util;
 
+import net.bluethedude.sculkevolution.SculkEvolutionConfig;
 import net.bluethedude.sculkevolution.block.entity.custom.UmbraVaultBlockEntity;
 import net.bluethedude.sculkevolution.sound.SculkSoundEvents;
 import net.minecraft.block.dispenser.ItemDispenserBehavior;
@@ -58,17 +59,23 @@ public enum UmbraVaultState implements StringIdentifiable {
 		@Override
 		protected void onChangedTo(ServerWorld world, BlockPos pos, UmbraVaultConfig config, UmbraVaultSharedData sharedData) {
 			world.playSound(null, pos, SculkSoundEvents.BLOCK_UMBRA_VAULT_OPEN_MOUTH, SoundCategory.BLOCKS);
-			if (world.getDifficulty() != Difficulty.PEACEFUL && world.getGameRules().getBoolean(GameRules.DO_WARDEN_SPAWNING)) {
-				world.syncWorldEvent(WorldEvents.SCULK_SHRIEKS, pos, 0);
+			if (world.getDifficulty() != Difficulty.PEACEFUL) {
+				if ((SculkEvolutionConfig.wardenSpawn == SculkEvolutionConfig.WardenSpawn.GAMERULE && world.getGameRules().getBoolean(GameRules.DO_WARDEN_SPAWNING))
+						|| SculkEvolutionConfig.wardenSpawn == SculkEvolutionConfig.WardenSpawn.TRUE) {
+					world.syncWorldEvent(WorldEvents.SCULK_SHRIEKS, pos, 0);
+				}
 			}
 		}
 
 		@Override
 		protected void onChangedFrom(ServerWorld world, BlockPos pos, UmbraVaultConfig config, UmbraVaultSharedData sharedData) {
 			world.playSound(null, pos, SculkSoundEvents.BLOCK_UMBRA_VAULT_CLOSE_MOUTH, SoundCategory.BLOCKS);
-			if (world.getDifficulty() != Difficulty.PEACEFUL && world.getGameRules().getBoolean(GameRules.DO_WARDEN_SPAWNING)) {
-				LargeEntitySpawnHelper.trySpawnAt(EntityType.WARDEN, SpawnReason.TRIGGERED, world, pos, 20, 5, 6, LargeEntitySpawnHelper.Requirements.WARDEN);
-				WardenEntity.addDarknessToClosePlayers(world, Vec3d.ofCenter(pos), null, 40);
+			if (world.getDifficulty() != Difficulty.PEACEFUL) {
+				if ((SculkEvolutionConfig.wardenSpawn == SculkEvolutionConfig.WardenSpawn.GAMERULE && world.getGameRules().getBoolean(GameRules.DO_WARDEN_SPAWNING))
+						|| SculkEvolutionConfig.wardenSpawn == SculkEvolutionConfig.WardenSpawn.TRUE) {
+					LargeEntitySpawnHelper.trySpawnAt(EntityType.WARDEN, SpawnReason.TRIGGERED, world, pos, 20, 5, 6, LargeEntitySpawnHelper.Requirements.WARDEN);
+					WardenEntity.addDarknessToClosePlayers(world, Vec3d.ofCenter(pos), null, 40);
+				}
             }
 		}
 	};
@@ -96,7 +103,12 @@ public enum UmbraVaultState implements StringIdentifiable {
 			case ACTIVE -> updateActiveState(world, pos, config, serverData, sharedData, config.deactivationRange());
 			case UNLOCKING -> {
 				int i;
-				if (world.getDifficulty() != Difficulty.PEACEFUL && world.getGameRules().getBoolean(GameRules.DO_WARDEN_SPAWNING)) {
+				if (world.getDifficulty() != Difficulty.PEACEFUL &&
+						SculkEvolutionConfig.wardenSpawn == SculkEvolutionConfig.WardenSpawn.GAMERULE &&
+						world.getGameRules().getBoolean(GameRules.DO_WARDEN_SPAWNING)) {
+					i = 90;
+				} else if (world.getDifficulty() != Difficulty.PEACEFUL &&
+						SculkEvolutionConfig.wardenSpawn == SculkEvolutionConfig.WardenSpawn.TRUE) {
 					i = 90;
 				} else {
 					i = 20;

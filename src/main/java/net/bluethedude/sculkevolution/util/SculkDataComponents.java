@@ -13,7 +13,7 @@ import java.util.function.UnaryOperator;
 public class SculkDataComponents {
 
     public static final ComponentType<Integer> SCULK_CHARGE =
-            register("sculk_charge", builder -> builder.codec(Codecs.rangedInt(0, 9)).packetCodec(PacketCodecs.VAR_INT));
+            register("sculk_charge", builder -> builder.codec(Codecs.NONNEGATIVE_INT).packetCodec(PacketCodecs.VAR_INT));
 
     private static <T> ComponentType<T> register(String name, UnaryOperator<ComponentType.Builder<T>> builderOperator) {
         return Registry.register(Registries.DATA_COMPONENT_TYPE, Identifier.of(SculkEvolution.MOD_ID, name),

@@ -1,10 +1,12 @@
 package net.bluethedude.sculkevolution;
 
+import eu.midnightdust.lib.config.MidnightConfig;
 import net.bluethedude.sculkevolution.block.SculkBlocks;
 import net.bluethedude.sculkevolution.block.entity.SculkBlockEntities;
 import net.bluethedude.sculkevolution.enchantment.SculkEnchantmentEffects;
 import net.bluethedude.sculkevolution.entity.SculkEntityTypes;
 import net.bluethedude.sculkevolution.entity.custom.EchomiteEntity;
+import net.bluethedude.sculkevolution.item.SculkItemGroups;
 import net.bluethedude.sculkevolution.item.SculkItems;
 import net.bluethedude.sculkevolution.particle.SculkParticleTypes;
 import net.bluethedude.sculkevolution.sound.SculkSoundEvents;
@@ -35,6 +37,12 @@ public class SculkEvolution implements ModInitializer {
 
         SculkLootTableModifiers.modifyLootTables();
 
+        if (SculkEvolutionConfig.creativeTab) {
+            SculkItemGroups.registerSculkItemGroups();
+        }
+
         FabricDefaultAttributeRegistry.register(SculkEntityTypes.ECHOMITE, EchomiteEntity.createEchomiteAttributes());
+
+        MidnightConfig.init(MOD_ID, SculkEvolutionConfig.class);
     }
 }

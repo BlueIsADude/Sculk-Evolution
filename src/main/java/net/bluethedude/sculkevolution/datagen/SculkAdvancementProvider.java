@@ -3,7 +3,6 @@ package net.bluethedude.sculkevolution.datagen;
 import net.bluethedude.sculkevolution.SculkEvolution;
 import net.bluethedude.sculkevolution.block.SculkBlocks;
 import net.bluethedude.sculkevolution.item.SculkItems;
-import net.bluethedude.sculkevolution.util.SculkDataComponents;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
 import net.minecraft.advancement.Advancement;
@@ -11,17 +10,14 @@ import net.minecraft.advancement.AdvancementEntry;
 import net.minecraft.advancement.AdvancementFrame;
 import net.minecraft.advancement.AdvancementRewards;
 import net.minecraft.advancement.criterion.ItemCriterion;
-import net.minecraft.advancement.criterion.PlayerHurtEntityCriterion;
+import net.minecraft.advancement.criterion.UsingItemCriterion;
 import net.minecraft.data.server.advancement.AdvancementTabGenerator;
 import net.minecraft.entity.EntityType;
 import net.minecraft.predicate.*;
-import net.minecraft.predicate.entity.DamageSourcePredicate;
-import net.minecraft.predicate.entity.EntityEquipmentPredicate;
 import net.minecraft.predicate.entity.EntityPredicate;
 import net.minecraft.predicate.entity.LocationPredicate;
 import net.minecraft.predicate.item.ItemPredicate;
 import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.text.Text;
 
 import java.util.concurrent.CompletableFuture;
@@ -47,8 +43,7 @@ public class SculkAdvancementProvider extends FabricAdvancementProvider {
                         true,
                         false
                 )
-                .criterion(
-                        "pandoras_box",
+                .criterion("pandoras_box",
                         ItemCriterion.Conditions.createItemUsedOnBlock(
                                 LocationPredicate.Builder.create()
                                         .block(BlockPredicate.Builder.create().blocks(SculkBlocks.UMBRA_VAULT).state(StatePredicate.Builder.create())),
@@ -70,19 +65,10 @@ public class SculkAdvancementProvider extends FabricAdvancementProvider {
                         false
                 )
                 .rewards(AdvancementRewards.Builder.experience(40))
-                .criterion(
-                        "handheld_catalyst",
-                        PlayerHurtEntityCriterion.Conditions.create(
-                                DamagePredicate.Builder.create().type(
-                                        DamageSourcePredicate.Builder.create()
-                                                .tag(TagPredicate.expected(DamageTypeTags.IS_PLAYER_ATTACK))
-                                                .directEntity(
-                                                        EntityPredicate.Builder.create()
-                                                                .type(EntityType.PLAYER)
-                                                                .equipment(EntityEquipmentPredicate.Builder.create().mainhand(ItemPredicate.Builder.create().items(SculkItems.SICKLE)
-                                                                        .component(ComponentPredicate.builder().add(SculkDataComponents.SCULK_CHARGE, 9).build())))
-                                                )
-                                )
+                .criterion("handheld_catalyst",
+                        UsingItemCriterion.Conditions.create(
+                                EntityPredicate.Builder.create().type(EntityType.PLAYER),
+                                ItemPredicate.Builder.create().items(SculkItems.SICKLE)
                         )
                 )
                 .build(consumer, SculkEvolution.MOD_ID + ":adventure/handheld_catalyst");

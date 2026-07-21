@@ -4,6 +4,8 @@
   "advancements.sculkevolution.handheld_catalyst.title": "Handheld Catalyst",
   "advancements.sculkevolution.handheld_catalyst.description": "Reach the maximum damage cap of the Sickle",
 
+  "itemgroup.sculkevolution.title": "Sculk Evolution",
+
   "item.sculkevolution.bladed_hook": "Bladed Hook",
   "item.sculkevolution.echo_arrow": "Echo Arrow",
   "item.sculkevolution.sickle": "Sickle",
@@ -52,5 +54,44 @@
   "tooltip.sculkevolution.sickle.sculk_damage": "+%s Sculk Damage",
 
   "resourcepack.sculkevolution.consistant_echo_clusters.name": "Consistant Echo Clusters",
-  "resourcepack.sculkevolution.alternate_bladed_hook.name": "Alternate Bladed Hook"
+  "resourcepack.sculkevolution.alternate_bladed_hook.name": "Alternate Bladed Hook",
+
+  "sculkevolution.midnightconfig.category.main": "Main",
+  "sculkevolution.midnightconfig.category.client": "Client",
+
+  "sculkevolution.midnightconfig.clientOptions": "Client Options",
+  "sculkevolution.midnightconfig.umbraVault": "Umbra Vault",
+  "sculkevolution.midnightconfig.sickleBase": "Sickle",
+  "sculkevolution.midnightconfig.sickleEnchants": "Sickle Enchantments",
+  "sculkevolution.midnightconfig.miscOptions": "Misc Options",
+
+  "sculkevolution.midnightconfig.wardenSpawn": "Umbra Vault Warden Spawning",
+  "sculkevolution.midnightconfig.sickleDamageMultiplier": "Sickle Damage Multiplier",
+  "sculkevolution.midnightconfig.sickleSculkGrowth": "Sickle Sculk Growth",
+  "sculkevolution.midnightconfig.echoChamberCooldown": "Echo Chamber Cooldown",
+  "sculkevolution.midnightconfig.echoChamberRepulseCooldown": "Echo Chamber Repulse Cooldown",
+  "sculkevolution.midnightconfig.soulLungeCooldown": "Soul Lunge Cooldown",
+  "sculkevolution.midnightconfig.hemostasisCooldown": "Hemostasis Cooldown",
+  "sculkevolution.midnightconfig.repulseCooldown": "Repulse Cooldown",
+  "sculkevolution.midnightconfig.soulLungeVelocity": "Soul Lunge Velocity",
+  "sculkevolution.midnightconfig.creativeTab": "Creative Mode Tab",
+  "sculkevolution.midnightconfig.sickleBarVisible": "Sickle Bar Visible",
+  "sculkevolution.midnightconfig.sickleTooltipVisible": "Sickle Tooltip Visible",
+
+  "sculkevolution.midnightconfig.wardenSpawn.tooltip": "Whether or not Umbra Vaults spawn Wardens when opened.\nVanilla Gamerule defaults to the Warden Spawning gamerule settings.",
+  "sculkevolution.midnightconfig.sickleDamageMultiplier.tooltip": "Multiplies this number with the Sickle's current charge.",
+  "sculkevolution.midnightconfig.sickleSculkGrowth.tooltip": "How many times you need to hit for the Sickle to grow a layer of Sculk. Will also impact it's max damage output (this number * 3).",
+  "sculkevolution.midnightconfig.echoChamberRepulseCooldown.tooltip": "Cooldown time after using Echo Chamber with Repulse.\nMay be multiplied by 1.5 or 2, depending on the Sickle's charge.",
+  "sculkevolution.midnightconfig.echoChamberCooldown.tooltip": "Cooldown time after using Echo Chamber.\nMay be multiplied by 1.5 or 2, depending on the Sickle's charge.",
+  "sculkevolution.midnightconfig.soulLungeCooldown.tooltip": "Cooldown time after using Soul Lunge.",
+  "sculkevolution.midnightconfig.hemostasisCooldown.tooltip": "Cooldown time after using Hemostasis.",
+  "sculkevolution.midnightconfig.repulseCooldown.tooltip": "Cooldown time after taking damage with Repulse.",
+  "sculkevolution.midnightconfig.soulLungeVelocity.tooltip": "The speed at which Soul Lunge propels you.",
+  "sculkevolution.midnightconfig.creativeTab.tooltip": "Whether or not a Creative Mode tab is added for the mod's content.",
+  "sculkevolution.midnightconfig.sickleBarVisible.tooltip": "Whether or not the Sickle's current charge is displayed as a second durability bar.",
+  "sculkevolution.midnightconfig.sickleTooltipVisible.tooltip": "Whether or not the Sickle's current charge is displayed in it's tooltip.",
+
+  "sculkevolution.midnightconfig.enum.wardenSpawn.TRUE": "True",
+  "sculkevolution.midnightconfig.enum.wardenSpawn.FALSE": "False",
+  "sculkevolution.midnightconfig.enum.wardenSpawn.GAMERULE": "Vanilla Gamerule"
 }
