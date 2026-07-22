@@ -5,7 +5,6 @@ import net.bluethedude.sculkevolution.block.SculkBlocks;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.text.Text;
@@ -21,7 +20,6 @@ public class SculkItemGroups {
                         entries.add(SculkItems.WARDEN_KEY);
                         entries.add(SculkItems.BLADED_HOOK);
                         entries.add(SculkItems.SICKLE);
-                        entries.add(Items.ENCHANTED_BOOK);
                         entries.add(SculkItems.ECHO_ARROW);
                         entries.add(SculkBlocks.SCULK_RESONATOR);
                         entries.add(SculkBlocks.CALIBRATED_SCULK_CATALYST);

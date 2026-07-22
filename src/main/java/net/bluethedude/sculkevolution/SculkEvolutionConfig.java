@@ -26,7 +26,7 @@ public class SculkEvolutionConfig extends MidnightConfig {
     @Entry(category = MAIN, min = 0.0F) public static float soulLungeVelocity = 2.5F;
 
     @Comment(category = MAIN, centered = true) public static Comment miscOptions;
-    @Entry(category = MAIN) public static boolean creativeTab = true;
+    @Entry(category = MAIN) public static boolean creativeTab = false;
 
     @Comment(category = CLIENT, centered = true) public static Comment clientOptions;
     @Entry(category = CLIENT) public static boolean sickleBarVisible = true;
