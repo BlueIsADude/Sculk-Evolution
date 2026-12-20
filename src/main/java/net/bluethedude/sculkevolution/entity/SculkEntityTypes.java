@@ -19,7 +19,6 @@ public class SculkEntityTypes {
     private static final RegistryKey<EntityType<?>> ECHOMITE_KEY =
             RegistryKey.of(RegistryKeys.ENTITY_TYPE, Identifier.of(SculkEvolution.MOD_ID, "echomite"));
 
-
     public static final EntityType<EchoArrowEntity> ECHO_ARROW = Registry.register(Registries.ENTITY_TYPE,
             Identifier.of(SculkEvolution.MOD_ID, "echo_arrow"),
             EntityType.Builder.<EchoArrowEntity>create(EchoArrowEntity::new, SpawnGroup.MISC)
@@ -37,6 +36,7 @@ public class SculkEntityTypes {
                     .eyeHeight(0.13F)
                     .passengerAttachments(0.2375F)
                     .maxTrackingRange(8)
+                    .makeFireImmune()
                     .build(String.valueOf(ECHOMITE_KEY))
     );
 

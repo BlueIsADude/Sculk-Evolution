@@ -12,6 +12,7 @@ import net.bluethedude.sculkevolution.particle.SculkParticleTypes;
 import net.bluethedude.sculkevolution.sound.SculkSoundEvents;
 import net.bluethedude.sculkevolution.util.SculkDataComponents;
 import net.bluethedude.sculkevolution.util.SculkLootTableModifiers;
+import net.bluethedude.sculkevolution.world.gen.SculkEntitySpawns;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import org.slf4j.Logger;
@@ -36,6 +37,8 @@ public class SculkEvolution implements ModInitializer {
         SculkSoundEvents.registerSoundEvents();
 
         SculkLootTableModifiers.modifyLootTables();
+
+        SculkEntitySpawns.addSpawns();
 
         if (SculkEvolutionConfig.creativeTab) {
             SculkItemGroups.registerSculkItemGroups();

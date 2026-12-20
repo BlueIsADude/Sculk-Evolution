@@ -113,10 +113,14 @@ public class SculkModelProvider  extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerator modelGenerator) {
+        modelGenerator.register(SculkItems.HAUNTED_ECHO_SHARD, Models.GENERATED);
         modelGenerator.register(SculkItems.ECHO_ARROW, Models.GENERATED);
         modelGenerator.register(SculkItems.WARDEN_KEY, Models.GENERATED);
         modelGenerator.register(SculkItems.BLADED_HOOK, Models.GENERATED);
 
+//        modelGenerator.register(SculkItems.SOUL_SPAWN_EGG,
+//                new Model(Optional.of(Identifier.of("item/template_spawn_egg")), Optional.empty())
+//        );
         modelGenerator.register(SculkItems.ECHOMITE_SPAWN_EGG,
                 new Model(Optional.of(Identifier.of("item/template_spawn_egg")), Optional.empty())
         );

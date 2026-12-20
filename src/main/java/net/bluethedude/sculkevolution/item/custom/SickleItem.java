@@ -150,37 +150,8 @@ public class SickleItem extends SwordItem implements PreHitItem {
                 return TypedActionResult.consume(stack);
             }
         }
-        //Hemostasis Enchant Use
-        if (hasEnchantment(stack, SculkEnchantments.HEMOSTASIS)) {
-            if (getSculkCharge(stack) >= SculkEvolutionConfig.sickleSculkGrowth && user.getHealth() < user.getMaxHealth()) {
-                world.playSound(
-                        null,
-                        user.getX(),
-                        user.getY(),
-                        user.getZ(),
-                        SculkSoundEvents.ITEM_SICKLE_HEAL_USER,
-                        SoundCategory.PLAYERS,
-                        3.0F,
-                        1.0F
-                );
-                if (!world.isClient) {
-                    ((ServerWorld) world).spawnParticles(
-                            ParticleTypes.SCULK_CHARGE_POP,
-                            user.getX(),
-                            (user.getY() + user.getEyeY()) / 2,
-                            user.getZ(),
-                            10, 0.3, 0.3, 0.3, 0
-                    );
-                }
-                user.heal(4.0F);
-                user.getItemCooldownManager().set(this, SculkEvolutionConfig.hemostasisCooldown);
-                stack.damage(1, user, EquipmentSlot.MAINHAND);
-                setSculkCharge(stack, getSculkCharge(stack) - SculkEvolutionConfig.sickleSculkGrowth);
-                return TypedActionResult.success(stack);
-            }
-        }
-        //Hemostasis Enchant Use
-        if (hasEnchantment(stack, SculkEnchantments.SOUL_LUNGE)) {
+        //Soul Lunge Enchant Use
+        else if (hasEnchantment(stack, SculkEnchantments.SOUL_LUNGE)) {
             if (getSculkCharge(stack) >= SculkEvolutionConfig.sickleSculkGrowth && !user.isFallFlying()) {
                 Vec3d userRotation = user.getRotationVector();
                 Vec3d userVelocity = user.getVelocity();
@@ -220,29 +191,19 @@ public class SickleItem extends SwordItem implements PreHitItem {
                 if(!world.isClient) {
                     spawnSonicBoom(stack, world, user);
                 }
-                if (hasEnchantment(stack, SculkEnchantments.REPULSE)) {
-                    if (getSculkCharge(stack) >= SculkEvolutionConfig.sickleSculkGrowth * 3) {
-                        player.getItemCooldownManager().set(this, SculkEvolutionConfig.echoChamberRepulseCooldown * 2);
-                        stack.damage(10, player, EquipmentSlot.MAINHAND);
-                    } else if (getSculkCharge(stack) >= SculkEvolutionConfig.sickleSculkGrowth * 2) {
-                        player.getItemCooldownManager().set(this, (int) (SculkEvolutionConfig.echoChamberRepulseCooldown * 1.5));
-                        stack.damage(5, player, EquipmentSlot.MAINHAND);
-                    } else {
-                        player.getItemCooldownManager().set(this, SculkEvolutionConfig.echoChamberRepulseCooldown);
-                        stack.damage(1, player, EquipmentSlot.MAINHAND);
-                    }
+                if (getSculkCharge(stack) >= SculkEvolutionConfig.sickleSculkGrowth * 3) {
+                    player.getItemCooldownManager().set(this, SculkEvolutionConfig.echoChamberCooldown * 2);
+                    stack.damage(10, player, EquipmentSlot.MAINHAND);
+                } else if (getSculkCharge(stack) >= SculkEvolutionConfig.sickleSculkGrowth * 2) {
+                    player.getItemCooldownManager().set(this, (int) (SculkEvolutionConfig.echoChamberCooldown * 1.5));
+                    stack.damage(5, player, EquipmentSlot.MAINHAND);
+                } else {
+                    player.getItemCooldownManager().set(this, SculkEvolutionConfig.echoChamberCooldown);
+                    stack.damage(1, player, EquipmentSlot.MAINHAND);
+                }
+                if (SculkEvolutionConfig.multiEchoChamber) {
                     setSculkCharge(stack, getSculkCharge(stack) - SculkEvolutionConfig.sickleSculkGrowth);
                 } else {
-                    if (getSculkCharge(stack) >= SculkEvolutionConfig.sickleSculkGrowth * 3) {
-                        player.getItemCooldownManager().set(this, SculkEvolutionConfig.echoChamberCooldown * 2);
-                        stack.damage(10, player, EquipmentSlot.MAINHAND);
-                    } else if (getSculkCharge(stack) >= SculkEvolutionConfig.sickleSculkGrowth * 2) {
-                        player.getItemCooldownManager().set(this, (int) (SculkEvolutionConfig.echoChamberCooldown * 1.5));
-                        stack.damage(5, player, EquipmentSlot.MAINHAND);
-                    } else {
-                        player.getItemCooldownManager().set(this, SculkEvolutionConfig.echoChamberCooldown);
-                        stack.damage(1, player, EquipmentSlot.MAINHAND);
-                    }
                     setSculkCharge(stack, 0);
                 }
                 player.incrementStat(Stats.USED.getOrCreateStat(this));
@@ -295,9 +256,13 @@ public class SickleItem extends SwordItem implements PreHitItem {
                                     1.5F,
                                     1.25F / (world.getRandom().nextFloat() * 0.4F + 0.8F)
                             );
-                            if (getSculkCharge(stack) >= SculkEvolutionConfig.sickleSculkGrowth && hasEnchantment(stack, SculkEnchantments.REPULSE)) {
+                            if (getSculkCharge(stack) >= SculkEvolutionConfig.sickleSculkGrowth && !SculkEvolutionConfig.loseAllSickleDamage) {
                                 if (livingEntity instanceof PlayerEntity playerEntity) {
-                                    playerEntity.getItemCooldownManager().set(this, SculkEvolutionConfig.repulseCooldown);
+                                    if (hasEnchantment(stack, SculkEnchantments.LEECH)) {
+                                        playerEntity.getItemCooldownManager().set(this, SculkEvolutionConfig.leechDamageLossCooldown);
+                                    } else {
+                                        playerEntity.getItemCooldownManager().set(this, SculkEvolutionConfig.sickleDamageLossCooldown);
+                                    }
                                 }
                                 setSculkCharge(stack, getSculkCharge(stack) - SculkEvolutionConfig.sickleSculkGrowth);
                             } else {
@@ -356,6 +321,17 @@ public class SickleItem extends SwordItem implements PreHitItem {
         if (getSculkCharge(stack) == SculkEvolutionConfig.sickleSculkGrowth * 3) {
             Criteria.USING_ITEM.trigger((ServerPlayerEntity) attacker, stack);
         }
+        if (hasEnchantment(stack, SculkEnchantments.LEECH)) {
+            if (shouldDealBonusDamage(attacker)) {
+                if (getSculkCharge(stack) < SculkEvolutionConfig.sickleSculkGrowth) {
+                    attacker.heal(2);
+                } else if (getSculkCharge(stack) < SculkEvolutionConfig.sickleSculkGrowth * 2) {
+                    attacker.heal(1);
+                } else if (getSculkCharge(stack) < SculkEvolutionConfig.sickleSculkGrowth * 3) {
+                    attacker.heal(0.5F);
+                }
+            }
+        }
         stack.damage(1, attacker, EquipmentSlot.MAINHAND);
         return super.postHit(stack, target, attacker);
     }
@@ -368,7 +344,7 @@ public class SickleItem extends SwordItem implements PreHitItem {
                 if (shouldDealBonusDamage(user)) {
                     return (float) getSculkCharge(stack) * SculkEvolutionConfig.sickleDamageMultiplier;
                 } else {
-                    return (getSculkCharge(stack) * SculkEvolutionConfig.sickleDamageMultiplier) / 4.0F;
+                    return (getSculkCharge(stack) * SculkEvolutionConfig.sickleDamageMultiplier) / 2.0F;
                 }
             } else {
                 return 0.0F;

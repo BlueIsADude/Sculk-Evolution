@@ -1,6 +1,7 @@
 package net.bluethedude.sculkevolution.block.custom;
 
 import com.mojang.serialization.MapCodec;
+import net.bluethedude.sculkevolution.SculkEvolutionConfig;
 import net.bluethedude.sculkevolution.block.SculkBlocks;
 import net.bluethedude.sculkevolution.block.entity.custom.CalibratedSculkCatalystBlockEntity;
 import net.bluethedude.sculkevolution.entity.SculkEntityTypes;
@@ -59,6 +60,9 @@ public class CalibratedSculkCatalystBlock extends BlockWithEntity {
                 if (echomiteEntity != null) {
                     echomiteEntity.refreshPositionAndAngles(blockPos.getX() + 0.5F, blockPos.getY() + 0.5F, blockPos.getZ() + 0.5F, 0.0F, 0.0F);
                     world.spawnEntity(echomiteEntity);
+                }
+                if (SculkEvolutionConfig.mitesDestroyClusters) {
+                    world.breakBlock(blockPos, false);
                 }
             }
 

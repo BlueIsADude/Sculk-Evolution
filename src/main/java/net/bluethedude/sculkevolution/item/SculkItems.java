@@ -15,6 +15,8 @@ import net.minecraft.util.Rarity;
 
 public class SculkItems {
 
+    public static final Item HAUNTED_ECHO_SHARD = registerItem("haunted_echo_shard", new Item(new Item.Settings()));
+
     public static final Item ECHO_ARROW = registerItem("echo_arrow", new EchoArrowItem(new Item.Settings()));
 
     public static final Item WARDEN_KEY = registerItem("warden_key", new Item(new Item.Settings()));
@@ -35,6 +37,9 @@ public class SculkItems {
     public static final Item ECHOMITE_SPAWN_EGG = registerItem("echomite_spawn_egg",
             new SpawnEggItem(SculkEntityTypes.ECHOMITE,1447446, 1001033, new Item.Settings())
     );
+//    public static final Item SOUL_SPAWN_EGG = registerItem("soul_spawn_egg",
+//            new SpawnEggItem(SculkEntityTypes.SOUL,3790560, 9999999, new Item.Settings())
+//    );
 
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(SculkEvolution.MOD_ID, name), item);
@@ -53,8 +58,8 @@ public class SculkItems {
             entries.addAfter(Items.SPECTRAL_ARROW, ECHO_ARROW);
         });
 
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries ->
-            entries.addAfter(Items.WARDEN_SPAWN_EGG, ECHOMITE_SPAWN_EGG)
-        );
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> {
+            entries.addAfter(Items.WARDEN_SPAWN_EGG, ECHOMITE_SPAWN_EGG);
+        });
     }
 }

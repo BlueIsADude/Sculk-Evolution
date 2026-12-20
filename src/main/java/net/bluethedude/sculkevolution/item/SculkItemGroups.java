@@ -12,7 +12,7 @@ import net.minecraft.util.Identifier;
 
 public class SculkItemGroups {
     public static final ItemGroup SCULK_EVOLUTION_GROUP = Registry.register(Registries.ITEM_GROUP,
-            Identifier.of(SculkEvolution.MOD_ID, "sculkevolution_group"),
+            Identifier.of(SculkEvolution.MOD_ID, "sculk_evolution"),
             FabricItemGroup.builder().icon(() -> new ItemStack(SculkBlocks.UMBRA_VAULT))
                     .displayName(Text.translatable("itemgroup.sculkevolution.title"))
                     .entries((displayContext, entries) -> {

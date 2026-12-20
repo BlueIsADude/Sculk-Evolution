@@ -26,6 +26,6 @@ public class SculkDamageTypeTagProvider extends FabricTagProvider<DamageType> {
                 .addOptional(DamageTypes.STARVE)
                 .addOptional(DamageTypes.OUTSIDE_BORDER)
 
-                .addOptional(Identifier.of("moleorigin:sonic_backfire"));
+                .addOptional(Identifier.of("blueorigins:sonic_backfire"));
     }
 }

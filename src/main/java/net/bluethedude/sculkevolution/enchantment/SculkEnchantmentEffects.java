@@ -12,7 +12,6 @@ public class SculkEnchantmentEffects {
     public static final MapCodec<? extends EnchantmentEntityEffect> BLANK =
             registerEntityEffect("blank", BlankEnchantmentEffect.CODEC);
 
-
     private static MapCodec<? extends EnchantmentEntityEffect> registerEntityEffect(String name,
                                                                                     MapCodec<? extends EnchantmentEntityEffect> codec) {
         return Registry.register(Registries.ENCHANTMENT_ENTITY_EFFECT_TYPE, Identifier.of(SculkEvolution.MOD_ID, name), codec);
