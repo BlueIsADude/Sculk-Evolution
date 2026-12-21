@@ -10,9 +10,6 @@ public class SculkEvolutionConfig extends MidnightConfig {
         TRUE, FALSE, GAMERULE
     }
 
-    @Comment(category = MAIN, centered = true) public static Comment umbraVault;
-    @Entry(category = MAIN) public static WardenSpawn wardenSpawn = WardenSpawn.GAMERULE;
-
     @Comment(category = MAIN, centered = true) public static Comment sickleBase;
     @Entry(category = MAIN) public static boolean loseAllSickleDamage = false;
     @Entry(category = MAIN, min = 0) public static int sickleDamageLossCooldown = 32;
@@ -27,7 +24,7 @@ public class SculkEvolutionConfig extends MidnightConfig {
     @Entry(category = MAIN, min = 0) public static int leechDamageLossCooldown = 64;
 
     @Comment(category = MAIN, centered = true) public static Comment miscOptions;
-    @Entry(category = MAIN) public static boolean creativeTab = false;
+    @Entry(category = MAIN) public static WardenSpawn wardenSpawn = WardenSpawn.GAMERULE;
     @Entry(category = MAIN) public static boolean mitesDestroyClusters = true;
 
     @Comment(category = CLIENT, centered = true) public static Comment clientOptions;

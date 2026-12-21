@@ -136,16 +136,7 @@ public class SickleItem extends SwordItem implements PreHitItem {
         //Echo Chamber Enchant Charge
         if (hasEnchantment(stack, SculkEnchantments.ECHO_CHAMBER)) {
             if (getSculkCharge(stack) >= SculkEvolutionConfig.sickleSculkGrowth) {
-                world.playSound(
-                        null,
-                        user.getX(),
-                        user.getY(),
-                        user.getZ(),
-                        SculkSoundEvents.ITEM_SICKLE_SONIC_CHARGE,
-                        SoundCategory.PLAYERS,
-                        3.0F,
-                        1.0F
-                );
+                user.playSound(SculkSoundEvents.ITEM_SICKLE_SONIC_CHARGE, 3.0F, 1.0F);
                 user.setCurrentHand(hand);
                 return TypedActionResult.consume(stack);
             }
@@ -162,17 +153,7 @@ public class SickleItem extends SwordItem implements PreHitItem {
                                 userRotation.z * 0.1 + (userRotation.z * SculkEvolutionConfig.soulLungeVelocity - userVelocity.z) * 0.5
                         )
                 );
-                world.playSound(
-                        null,
-                        user.getX(),
-                        user.getY(),
-                        user.getZ(),
-                        SculkSoundEvents.ITEM_SICKLE_SONIC_BOOM,
-                        SoundCategory.PLAYERS,
-                        3.0F,
-                        3.0F
-                );
-
+                user.playSound(SculkSoundEvents.ITEM_SICKLE_SONIC_BOOM, 3.0F, 3.0F);
                 sculkLunging = true;
                 user.getItemCooldownManager().set(this, SculkEvolutionConfig.soulLungeCooldown);
                 stack.damage(1, user, EquipmentSlot.MAINHAND);
@@ -371,7 +352,16 @@ public class SickleItem extends SwordItem implements PreHitItem {
     }
 
     private void spawnSonicBoom(ItemStack stack, World world, LivingEntity user) {
-        world.playSound(null, user.getX(), user.getY(), user.getZ(), SculkSoundEvents.ITEM_SICKLE_SONIC_BOOM, SoundCategory.PLAYERS, 3.0f, 1.0f);
+        world.playSound(
+                null,
+                user.getX(),
+                user.getY(),
+                user.getZ(),
+                SculkSoundEvents.ITEM_SICKLE_SONIC_BOOM,
+                SoundCategory.PLAYERS,
+                3.0f,
+                1.0f
+        );
 
         float heightOffset = user.getStandingEyeHeight();
         int distance = 8;

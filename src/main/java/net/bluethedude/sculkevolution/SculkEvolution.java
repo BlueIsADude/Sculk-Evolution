@@ -39,10 +39,7 @@ public class SculkEvolution implements ModInitializer {
         SculkLootTableModifiers.modifyLootTables();
 
         SculkEntitySpawns.addSpawns();
-
-        if (SculkEvolutionConfig.creativeTab) {
-            SculkItemGroups.registerSculkItemGroups();
-        }
+        SculkItemGroups.registerSculkItemGroups();
 
         FabricDefaultAttributeRegistry.register(SculkEntityTypes.ECHOMITE, EchomiteEntity.createEchomiteAttributes());
 
